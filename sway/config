@@ -1,0 +1,85 @@
+# Variables de Identidad
+set $mod Mod4
+set $term kitty
+set $menu wofi --show drun
+set $wall ~/Descargas/wall.jpg
+
+# Estética de Ventanas (Minimalismo puro)
+default_border pixel 2
+default_floating_border normal
+gaps inner 2
+gaps outer 2
+
+# Colores (B&W)
+# class                 border  backgr. text    indicator child_border
+client.focused          #ffffff #0a0a0a #ffffff #ffffff   #ffffff
+client.focused_inactive #222222 #0a0a0a #888888 #222222   #222222
+client.unfocused        #222222 #0a0a0a #888888 #222222   #222222
+
+# --- ATRIBUTOS DE ENTRADA ---
+input "type:keyboard" {
+    xkb_layout "us"
+}
+
+input "type:touchpad" {
+    tap enabled
+    natural_scroll enabled
+}
+
+# --- KEYBINDS: EL PODER EN SUS DEDOS ---
+
+# Básicos sarcásticos
+bindsym $mod+Return exec $term
+bindsym $mod+q kill
+bindsym $mod+d exec $menu
+bindsym $mod+Shift+r reload
+bindsym $mod+Shift+e exec swaynag -t warning -m '¿Te rindes tan rápido?' -b 'Sí, sácame de aquí' 'swaymsg exit'
+
+# Movimiento (HJKL para que se sienta hacker)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Gestión de Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Layouts y Flotantes
+bindsym $mod+f fullscreen toggle
+bindsym $mod+space floating toggle
+bindsym $mod+Shift+s sticky toggle
+
+# sacate la foto fotototototototota aaaaayyyyy
+bindsym Print exec grim -g "$(slurp)" "$HOME/Imágenes/Screenshot-$(date +'%Y-%m-%d-%H%M%S').png"
+
+# Autostart
+exec waybar
+exec swaybg -i $wall -m fill
+
+# --- Fix para que Waybar y las apps no tarden mil años en abrir ---
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP

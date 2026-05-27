@@ -1,0 +1,9 @@
+width=30%
+height=40%
+location=center
+show=drun
+prompt=¿Qué quieres ejecutar ahora...?
+filter_rate=100
+allow_images=false
+image_size=24
+term=kitty
